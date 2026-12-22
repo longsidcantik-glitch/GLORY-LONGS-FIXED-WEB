@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LONGS GLORY — Masuk</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#07070d; --panel:#10101a; --panel2:#151524; --line:rgba(168,139,250,.16);
+  --text:#f8f7ff; --white:#ffffff; --white-soft:rgba(255,255,255,.72);
+  --dim:#9b98b5; --muted:#666380;
+  --primary:#8b5cf6; --primary2:#a78bfa; --primary-dark:#6d28d9;
+  --cyan:#22d3ee; --cyan2:#67e8f9;
+  --green:#34d399;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{
+  min-height:100%;color:var(--white);
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.18),transparent 42%),
+    radial-gradient(ellipse at 85% 100%,rgba(34,211,238,.10),transparent 40%),
+    linear-gradient(180deg,#0c0c18 0%,#07070d 100%);
+  background-color:#07070d;
+}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+
+.card{
+  width:100%;max-width:420px;padding:32px 26px;border-radius:22px;
+  background:linear-gradient(145deg,#15122a,#0b0b13);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 30px 80px rgba(0,0,0,.75), 0 0 40px rgba(139,92,246,.16);
+  animation:loginIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+.logo-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo-box{
+  width:52px;height:52px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,#8b5cf6,#22d3ee);
+  border:1px solid rgba(255,255,255,.32);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:22px;box-shadow:0 0 26px rgba(139,92,246,.38)
+}
+.logo-box img{width:100%;height:100%;object-fit:cover}
+.brand-name{font-family:Orbitron,sans-serif;font-size:19px;font-weight:900;letter-spacing:1.6px;color:var(--white)}
+.brand-sub{color:var(--cyan2);font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;margin-top:3px}
+
+.tabs{
+  display:flex;gap:8px;padding:5px;border-radius:13px;margin-bottom:20px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)
+}
+.tab{
+  flex:1;min-height:42px;border:1px solid transparent;border-radius:9px;cursor:pointer;
+  background:transparent;color:rgba(255,255,255,.6);
+  font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase;transition:.2s
+}
+.tab:hover{background:rgba(255,255,255,.05);color:#fff}
+.tab.active{
+  color:#07070d;background:linear-gradient(110deg,#a78bfa,#67e8f9);
+  border-color:rgba(255,255,255,.35);box-shadow:0 6px 20px rgba(139,92,246,.3)
+}
+
+.field{position:relative;margin-bottom:12px}
+.field i{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  color:rgba(255,255,255,.55);font-size:14px
+}
+.field input{
+  width:100%;min-height:48px;padding:13px 15px 13px 42px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.16);background:#090912;color:#fff;
+  font-size:14px;outline:none;transition:.2s;color-scheme:dark
+}
+.field input::placeholder{color:rgba(255,255,255,.5)}
+.field input:focus{
+  border-color:var(--primary2);
+  box-shadow:0 0 0 3px rgba(139,92,246,.18)
+}
+
+.btn{
+  width:100%;min-height:50px;margin-top:8px;border:1px solid rgba(255,255,255,.35);
+  border-radius:12px;cursor:pointer;font-size:12.5px;font-weight:900;
+  letter-spacing:1.4px;text-transform:uppercase;color:#fff;
+  background:linear-gradient(110deg,#8b5cf6,#22d3ee);
+  box-shadow:0 10px 26px rgba(139,92,246,.34), inset 0 1px 0 rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(139,92,246,.42)}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:wait}
+
+.err{min-height:16px;text-align:center;margin-top:10px;color:#fca5a5;font-size:11.5px;font-weight:700}
+.foot{
+  margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);
+  text-align:center;color:rgba(255,255,255,.55);font-size:9px;
+  letter-spacing:1.6px;text-transform:uppercase;font-weight:800
+}
+#confirm-field{display:none}
+
+@media(max-width:480px){
+  .card{padding:28px 20px;border-radius:20px}
+  .brand-name{font-size:17px}
+  .field input{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo-row">
+    <div class="logo-box"><i class="fa-solid fa-dragon"></i></div>
+    <div>
+      <div class="brand-name">LONGS GLORY</div>
+      <div class="brand-sub">Panel Kontrol Bot</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login',this)">Masuk</button>
+    <button class="tab" onclick="switchTab('register',this)">Daftar</button>
+  </div>
+
+  <form onsubmit="submitForm(event)">
+    <div class="field"><i class="fa-solid fa-user"></i>
+      <input id="username" type="text" placeholder="Nama Pengguna" autocomplete="off" required>
+    </div>
+    <div class="field"><i class="fa-solid fa-lock"></i>
+      <input id="password" type="password" placeholder="Kata Sandi" autocomplete="off" required>
+    </div>
+    <div class="field" id="confirm-field"><i class="fa-solid fa-lock"></i>
+      <input id="confirm" type="password" placeholder="Konfirmasi Kata Sandi" autocomplete="off">
+    </div>
+    <div id="err" class="err"></div>
+    <button class="btn" type="submit" id="submit-btn">
+      <i class="fa-solid fa-right-to-bracket"></i> Masuk
+    </button>
+  </form>
+
+  <div class="foot">SISTEM PERINGKAT KEJAYAAN LONGS BR</div>
+</div>
+
+<script>
+let mode = "login";
+
+function switchTab(m, btn){
+  mode = m;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("submit-btn").innerHTML = m === "login"
+    ? '<i class="fa-solid fa-right-to-bracket"></i> Masuk'
+    : '<i class="fa-solid fa-user-plus"></i> Buat Akun';
+  document.getElementById("confirm-field").style.display = m === "register" ? "block" : "none";
+  document.getElementById("err").innerText = "";
+  document.getElementById("confirm").value = "";
+}
+
+async function submitForm(e){
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const err = document.getElementById("err");
+  err.innerText = "";
+
+  if(mode === "register"){
+    const confirm = document.getElementById("confirm").value;
+    if(password !== confirm){
+      err.innerText = "❌ Kata sandi tidak cocok!";
+      return;
+    }
+  }
+
+  try{
+    const endpoint = mode === "login" ? "/api/login" : "/api/register";
+    const r = await fetch(endpoint, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      credentials:"same-origin",
+      body: JSON.stringify({username, password})
+    });
+    const text = await r.text();
+    let d = {};
+    try { d = text ? JSON.parse(text) : {}; } catch(_) {}
+    if(r.status === 200 && d.ok){
+      if(mode === "register"){
+        const r2 = await fetch("/api/login", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          credentials:"same-origin",
+          body: JSON.stringify({username, password})
+        });
+        const d2 = await r2.json();
+        if(d2.ok){ location.href = "/dashboard"; return; }
+        err.innerText = d2.error || "Gagal masuk setelah mendaftar";
+        return;
+      }
+      location.href = "/dashboard";
+      return;
+    }
+    err.innerText = d.error || ("HTTP " + r.status);
+  }catch(ex){
+    err.innerText = "Kesalahan jaringan: " + ex.message;
+  }
+}
+</script>
+</body>
+</html>

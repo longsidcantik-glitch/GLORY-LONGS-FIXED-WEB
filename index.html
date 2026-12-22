@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LONGS GLORY — Indeks Kejayaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#07070d; --panel:#10101a; --panel2:#151524; --line:rgba(168,139,250,.16);
+  --text:#f8f7ff; --white:#ffffff; --white-soft:rgba(255,255,255,.72);
+  --dim:#9b98b5; --muted:#666380;
+  --primary:#8b5cf6; --primary2:#a78bfa; --primary-dark:#6d28d9;
+  --cyan:#22d3ee; --cyan2:#67e8f9;
+  --green:#34d399; --gold:#fbbf24; --red:#f43f5e;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{
+  min-height:100vh;color:var(--white);font-size:13.5px;line-height:1.5;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.16),transparent 42%),
+    radial-gradient(ellipse at 85% 100%,rgba(34,211,238,.08),transparent 40%),
+    linear-gradient(180deg,#0c0c18 0%,#07070d 100%);
+  background-color:#07070d;
+  padding-bottom:30px;
+}
+.wrap{max-width:980px;margin:0 auto;padding:14px 12px}
+
+/* HEADER */
+.header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px;border-radius:16px;margin-bottom:14px;
+  background:linear-gradient(145deg,#15122a,#0b0b13);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 14px 36px rgba(0,0,0,.35);
+}
+.h-left{display:flex;align-items:center;gap:12px;min-width:0}
+.h-logo{
+  width:48px;height:48px;border-radius:50%;overflow:hidden;flex:0 0 48px;
+  border:1px solid rgba(255,255,255,.35);background:#0e0e1a;
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;
+  box-shadow:0 0 20px rgba(139,92,246,.35)
+}
+.h-title-wrap{min-width:0}
+.h-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h-title h1{
+  font-size:17px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  background:linear-gradient(90deg,#a78bfa,#67e8f9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.live{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;
+  background:rgba(52,211,153,.16);border:1px solid rgba(52,211,153,.4);
+  color:#a7f3d0;font:800 8.5px 'JetBrains Mono',monospace;letter-spacing:1px
+}
+.live i{font-size:6px;color:var(--green)}
+.h-sub{font-size:10.5px;color:var(--white-soft);margin-top:4px;max-width:520px}
+
+/* ACTION BAR */
+.actions{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px
+}
+.btn{
+  min-height:42px;padding:0 14px;border-radius:11px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);
+  color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s
+}
+.btn:hover{border-color:rgba(255,255,255,.32);transform:translateY(-1px)}
+.btn-red,.btn-primary{
+  background:linear-gradient(110deg,#8b5cf6,#22d3ee);color:#fff;
+  border-color:rgba(255,255,255,.35);
+  box-shadow:0 8px 22px rgba(139,92,246,.28), inset 0 1px 0 rgba(255,255,255,.2)
+}
+.btn-gold{
+  background:linear-gradient(110deg,#fbbf24,#f59e0b);color:#1a1200;
+  border-color:rgba(255,255,255,.4);font-weight:900
+}
+
+/* STAT GRID */
+.stat-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px
+}
+.stat-card{
+  padding:14px;border-radius:15px;
+  background:linear-gradient(145deg,#12121e,#0b0b13);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 12px 30px rgba(0,0,0,.3)
+}
+.stat-lbl{
+  font-size:9px;color:var(--white-soft);font-weight:900;letter-spacing:1.2px;
+  text-transform:uppercase;margin-bottom:8px
+}
+.stat-val{
+  font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:900;
+  color:#fff;line-height:1.1
+}
+.stat-val .cyan{color:var(--cyan2)}
+.stat-val .green{color:var(--green)}
+.stat-val .gold{color:var(--gold)}
+.stat-sub{font-size:10px;color:var(--white-soft);margin-top:6px}
+
+/* SECTION CARD */
+.card{
+  background:linear-gradient(145deg,#12121e,#0b0b13);
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  margin-bottom:14px;overflow:hidden;
+  box-shadow:0 14px 36px rgba(0,0,0,.35)
+}
+.card-h{
+  display:flex;align-items:center;gap:10px;padding:14px 15px;
+  border-bottom:1px solid rgba(255,255,255,.1)
+}
+.card-h .ic{
+  width:32px;height:32px;border-radius:9px;flex:0 0 32px;
+  background:rgba(139,92,246,.18);border:1px solid rgba(255,255,255,.22);
+  color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px
+}
+.card-h .t{
+  font-size:12.5px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;color:#fff
+}
+.card-b{padding:14px 15px}
+
+/* EMPTY */
+.empty{
+  text-align:center;padding:30px 14px;color:var(--white-soft);font-size:11.5px;
+  border:1px dashed rgba(255,255,255,.14);border-radius:12px;
+  background:rgba(255,255,255,.02)
+}
+
+/* CHART PLACEHOLDER */
+.chart-box{
+  border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:26px 14px;
+  text-align:center;color:var(--white-soft);font-size:11.5px;
+  background:rgba(255,255,255,.02)
+}
+.chart-link{
+  font-size:10px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--green);margin-bottom:10px
+}
+
+/* ACCOUNT LIST */
+.filter-row{
+  display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px
+}
+.chip{
+  padding:6px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);
+  font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;cursor:pointer
+}
+.chip.active{
+  background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(34,211,238,.25));
+  border-color:rgba(255,255,255,.35);color:#fff
+}
+.search{
+  width:100%;min-height:42px;padding:10px 13px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.16);background:#090912;color:#fff;
+  font-size:12.5px;outline:none;margin-bottom:12px;color-scheme:dark
+}
+.search::placeholder{color:rgba(255,255,255,.5)}
+.search:focus{border-color:var(--primary2);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+
+.acc-item{
+  padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.1);margin-bottom:8px
+}
+.acc-item:last-child{margin-bottom:0}
+.acc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.acc-name{font-size:12.5px;font-weight:800;color:#fff}
+.acc-uid{font-size:10px;color:var(--white-soft);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.acc-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:7px;font-size:10.5px;color:var(--white-soft)}
+.acc-meta b{color:var(--cyan2);font-family:'JetBrains Mono',monospace}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font:800 9px 'JetBrains Mono',monospace;letter-spacing:.4px;white-space:nowrap;color:#fff
+}
+.badge.green{background:rgba(52,211,153,.2);border:1px solid rgba(255,255,255,.22)}
+.badge.cyan{background:rgba(34,211,238,.2);border:1px solid rgba(255,255,255,.22)}
+.badge.gold{background:rgba(251,191,36,.2);border:1px solid rgba(255,255,255,.22)}
+.badge.dim{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+
+/* TOAST */
+#toast-wrap{position:fixed;top:12px;right:12px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{
+  padding:10px 14px;border-radius:11px;background:#18182a;
+  border:1px solid rgba(255,255,255,.16);color:#fff;font-size:11.5px;font-weight:700;
+  min-width:210px;box-shadow:0 12px 30px rgba(0,0,0,.45)
+}
+.toast.ok{border-color:rgba(52,211,153,.45);color:#d1fae5}
+.toast.err{border-color:rgba(139,92,246,.45);color:#ede9fe}
+
+@media(min-width:720px){
+  .stat-grid{grid-template-columns:repeat(4,1fr)}
+  .h-title h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="h-left">
+      <div class="h-logo"><i class="fa-solid fa-dragon"></i></div>
+      <div class="h-title-wrap">
+        <div class="h-title">
+          <h1>Indeks Kejayaan LONGS</h1>
+          <span class="live"><i class="fa-solid fa-circle"></i> LIVE</span>
+        </div>
+        <div class="h-sub">Telemetri klan langsung, grafik pertumbuhan kejayaan mingguan &amp; pengindeks pertandingan bot.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions">
+    <button class="btn" onclick="location.href='/dashboard'">
+      <i class="fa-solid fa-shield-halved"></i> Panel Guild
+    </button>
+    <button class="btn" onclick="pauseAll()">
+      <i class="fa-solid fa-pause"></i> Jeda semua
+    </button>
+    <button class="btn" onclick="refreshAll()">
+      <i class="fa-solid fa-rotate"></i> Segarkan
+    </button>
+    <button class="btn btn-gold" onclick="location.href='/dashboard'">
+      <i class="fa-solid fa-plus"></i> Tambah akun
+    </button>
+  </div>
+
+  <!-- STATS -->
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-lbl">Online / Bot</div>
+      <div class="stat-val"><span id="st-online">0</span>/<span id="st-total">0</span></div>
+      <div class="stat-sub"><span id="st-reg">0</span> registered · <span id="st-squad">0</span> in squad</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Pertandingan Selesai</div>
+      <div class="stat-val"><span class="green" id="st-matches">0</span></div>
+      <div class="stat-sub">Started: <span id="st-started">0</span> (<span id="st-mph">0</span>/h)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Kecocokan UDP Aktif</div>
+      <div class="stat-val"><span class="cyan" id="st-udp">0</span></div>
+      <div class="stat-sub">Slot paralel berjalan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-lbl">Kemuliaan &amp; Keuntungan Mingguan</div>
+      <div class="stat-val">
+        <span class="gold" id="st-glory">0</span>
+        <span class="gold" style="font-size:16px">G</span>
+      </div>
+      <div class="stat-sub" id="st-glory-sub">+0 wk · 0 EXP/h · up 0h</div>
+    </div>
+  </div>
+
+  <!-- GUILD INDEX -->
+  <div class="card">
+    <div class="card-h">
+      <div class="ic"><i class="fa-solid fa-trophy"></i></div>
+      <div class="t">Pengindeks Persekutuan (Nama &amp; ID Persekutuan)</div>
+    </div>
+    <div class="card-b">
+      <div style="font-size:10.5px;color:var(--white-soft);margin-bottom:10px">
+        <span id="guild-count">0</span> Guild
+      </div>
+      <div id="guild-box">
+        <div class="empty">Belum ada guild yang terhubung — buat satu dari Panel Guild.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY GLORY CHART -->
+  <div class="card">
+    <div class="card-h">
+      <div class="ic"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="t">Grafik Pertumbuhan Glory Mingguan</div>
+    </div>
+    <div class="card-b">
+      <div class="chart-link">SINKRONISASI LANGSUNG</div>
+      <div id="chart-box" class="chart-box">
+        Belum ada guild yang terpilih untuk chart mingguan.
+      </div>
+    </div>
+  </div>
+
+  <!-- BOT ACCOUNTS -->
+  <div class="card">
+    <div class="card-h">
+      <div class="ic"><i class="fa-solid fa-robot"></i></div>
+      <div class="t">Akun Bot</div>
+    </div>
+    <div class="card-b">
+      <div class="filter-row">
+        <button class="chip active" data-filter="all" onclick="setFilter('all', this)">Semua</button>
+        <button class="chip" data-filter="IN_MATCH" onclick="setFilter('IN_MATCH', this)">Dalam Pertandingan</button>
+        <button class="chip" data-filter="SEARCHING" onclick="setFilter('SEARCHING', this)">Mencari</button>
+        <button class="chip" data-filter="PAUSED" onclick="setFilter('PAUSED', this)">Dijeda</button>
+      </div>
+      <input id="search" class="search" type="text" placeholder="Cari berdasarkan nama / guild / UID">
+      <div id="accounts-box">
+        <div class="empty">Belum ada akun bot yang aktif.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast-wrap"></div>
+
+<script>
+let state = {
+  accounts: [],
+  filter: "all",
+  search: "",
+  stats: {},
+};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function toast(m,t="ok"){
+  const w=document.getElementById("toast-wrap"),el=document.createElement("div");
+  el.className="toast "+t;el.textContent=m;w.appendChild(el);
+  setTimeout(()=>{el.style.opacity="0";setTimeout(()=>el.remove(),250)},2800);
+}
+async function api(path,body=null,method="POST"){
+  const opts={method,headers:{"Content-Type":"application/json"},credentials:"same-origin"};
+  if(body) opts.body=JSON.stringify(body);
+  const r=await fetch(path,opts);
+  let d; try{ d=await r.json(); }catch(_){ throw new Error("HTTP "+r.status); }
+  return d;
+}
+
+async function loadStats(){
+  try{
+    const d = await api("/api/stats", null, "GET");
+    state.stats = d || {};
+
+    const accs = d.accounts || [];
+    const total = d.total_accounts ?? accs.length;
+    const online = d.total_online ?? 0;
+    const matches = d.total_matches ?? 0;
+    const started = d.total_matches_started ?? 0;
+    const activeMatches = d.total_active_matches ?? 0;
+    const glory = d.real_weekly_glory ?? d.total_glory ?? 0;
+    const weeklyGained = d.real_weekly_gained ?? 0;
+    const expPerHour = d.exp_per_hour ?? 0;
+    const mph = d.matches_per_hour ?? 0;
+    const uptime = d.uptime ?? 0;
+
+    document.getElementById("st-online").textContent = online;
+    document.getElementById("st-total").textContent = total;
+    document.getElementById("st-reg").textContent = total;
+    document.getElementById("st-squad").textContent = d.team_size ?? 0;
+
+    document.getElementById("st-matches").textContent = matches;
+    document.getElementById("st-started").textContent = started;
+    document.getElementById("st-mph").textContent = mph;
+
+    document.getElementById("st-udp").textContent = activeMatches;
+
+    document.getElementById("st-glory").textContent = glory;
+    const h = Math.max(0, Math.floor(uptime / 3600));
+    document.getElementById("st-glory-sub").textContent =
+      `+${weeklyGained} wk · ${expPerHour} EXP/h · up ${h}h`;
+
+    // guild index
+    const clans = d.clans || {};
+    const cids = Object.keys(clans);
+    document.getElementById("guild-count").textContent = cids.length;
+    const gbox = document.getElementById("guild-box");
+    if(!cids.length){
+      gbox.innerHTML = '<div class="empty">Belum ada guild yang terhubung — buat satu dari Panel Guild.</div>';
+    } else {
+      gbox.innerHTML = cids.map(cid=>{
+        const c = clans[cid] || {};
+        const name = c.clan_name || ("Guild " + cid);
+        const totalG = Number(c.total_glory || 0).toLocaleString();
+        const weeklyG = Number(c.weekly_glory || 0).toLocaleString();
+        const members = c.member_count ?? 0;
+        return `
+          <div class="acc-item">
+            <div class="acc-head">
+              <div>
+                <div class="acc-name">${esc(name)}</div>
+                <div class="acc-uid">ID: ${esc(cid)}</div>
+              </div>
+              <span class="badge gold">${weeklyG} G</span>
+            </div>
+            <div class="acc-meta">
+              <span>Total: <b>${totalG}</b></span>
+              <span>Anggota: <b>${members}</b></span>
+              <span>Level: <b>${c.level || 1}</b></span>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // chart
+    const chartBox = document.getElementById("chart-box");
+    if(!cids.length){
+      chartBox.textContent = "Belum ada guild yang terpilih untuk chart mingguan.";
+    } else {
+      chartBox.innerHTML = cids.slice(0,3).map(cid=>{
+        const c = clans[cid] || {};
+        const name = c.clan_name || ("Guild " + cid);
+        const weeklyG = Number(c.weekly_glory || 0);
+        const weeklyGain = Number(c.weekly_gained || 0);
+        const pct = Math.max(4, Math.min(100, (weeklyGain / Math.max(1, weeklyG)) * 100));
+        return `
+          <div style="margin-bottom:10px;text-align:left">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#fff;margin-bottom:4px">
+              <span>${esc(name)}</span>
+              <span>+${weeklyGain} G</span>
+            </div>
+            <div style="height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden">
+              <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#8b5cf6,#22d3ee)"></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    // accounts
+    state.accounts = accs;
+    renderAccounts();
+  }catch(e){
+    toast("Gagal memuat statistik: " + e.message, "err");
+  }
+}
+
+function setFilter(f, btn){
+  state.filter = f;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  renderAccounts();
+}
+
+document.getElementById("search").addEventListener("input", e=>{
+  state.search = e.target.value.trim().toLowerCase();
+  renderAccounts();
+});
+
+function renderAccounts(){
+  const box = document.getElementById("accounts-box");
+  let list = state.accounts || [];
+
+  if(state.filter !== "all"){
+    list = list.filter(a=>{
+      const st = String(a.status || "").toUpperCase();
+      if(state.filter === "PAUSED") return a.is_paused || st === "PAUSED";
+      if(state.filter === "SEARCHING") return st.includes("SEARCH");
+      if(state.filter === "IN_MATCH") return st.includes("MATCH");
+      return true;
+    });
+  }
+
+  if(state.search){
+    const q = state.search;
+    list = list.filter(a=>{
+      const hay = [
+        a.nickname, a.uid, a.account_id, a.clan_id, a.group_id, a.region
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  if(!list.length){
+    box.innerHTML = '<div class="empty">Belum ada akun bot yang aktif.</div>';
+    return;
+  }
+
+  box.innerHTML = list.map(a=>{
+    const st = String(a.status || "OFFLINE").toUpperCase();
+    let badge = "dim";
+    if(st.includes("MATCH")) badge = "cyan";
+    else if(st.includes("ONLINE") || st.includes("CONNECT")) badge = "green";
+    else if(a.is_paused || st === "PAUSED") badge = "gold";
+
+    return `
+      <div class="acc-item">
+        <div class="acc-head">
+          <div>
+            <div class="acc-name">${esc(a.nickname || a.uid)}</div>
+            <div class="acc-uid">UID: ${esc(a.uid)}${a.clan_id ? " • Clan: "+esc(a.clan_id) : ""}</div>
+          </div>
+          <span class="badge ${badge}">${esc(st)}</span>
+        </div>
+        <div class="acc-meta">
+          <span>Match: <b>${a.matches_played ?? a.matches ?? 0}</b></span>
+          <span>Glory: <b>${a.clan_glory ?? 0}</b></span>
+          <span>Level: <b>${a.level ?? 1}</b></span>
+          <span>Region: <b>${esc(a.region || "-")}</b></span>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+async function pauseAll(){
+  try{
+    const d = await api("/api/account/pause_all", {});
+    if(d.status === "ok"){
+      toast(d.all_paused ? "Semua bot dijeda" : "Semua bot dilanjutkan", "ok");
+      loadStats();
+    } else {
+      toast(d.error || "Gagal", "err");
+    }
+  }catch(e){ toast("Error: " + e.message, "err"); }
+}
+
+async function refreshAll(){
+  await loadStats();
+  toast("Data disegarkan", "ok");
+}
+
+(async function boot(){
+  await loadStats();
+  setInterval(()=>{
+    if(document.visibilityState === "visible") loadStats();
+  }, 6000);
+})();
+</script>
+</body>
+</html>
